@@ -1,6 +1,7 @@
 # Caesar Cipher Project
 
 A simple web app that encrypts and decrypts messages using the Caesar cipher, a type of monoalphabetic substitution cipher.
+[Open the live Caesar Cipher demo](https://raianpial.github.io/caesar-cipher-project/)
 
 ## How it works
 
