@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caesar Cipher</title>
+  <style>
+    body {
+      max-width: 540px;
+      margin: 40px auto;
+      padding: 0 16px;
+      font-family: system-ui, sans-serif;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-weight: 600;
+    }
+
+    textarea, input, button {
+      box-sizing: border-box;
+      padding: 8px;
+      font: inherit;
+    }
+
+    textarea {
+      width: 100%;
+      resize: vertical;
+    }
+
+    .actions {
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Caesar Cipher</h1>
+
+    <label for="message">Message</label>
+    <textarea id="message" rows="4" required></textarea>
+
+    <label for="shift">Shift key (1–25)</label>
+    <input id="shift" type="number" min="1" max="25" step="1" value="3" required>
+
+    <div class="actions">
+      <button id="encrypt" type="button">Encrypt</button>
+      <button id="decrypt" type="button">Decrypt</button>
+    </div>
+
+    <label for="result">Result</label>
+    <textarea id="result" rows="4" readonly></textarea>
+  </main>
+
+  <script src="cipher.js"></script>
+  <script>
+    const messageInput = document.getElementById("message");
+    const shiftInput = document.getElementById("shift");
+    const result = document.getElementById("result");
+
+    function showResult(transform) {
+      if (!messageInput.reportValidity() || !shiftInput.reportValidity()) {
+        return;
+      }
+
+      result.value = transform(messageInput.value, shiftInput.valueAsNumber);
+    }
+
+    document.getElementById("encrypt").addEventListener("click", () => {
+      showResult(encrypt);
+    });
+
+    document.getElementById("decrypt").addEventListener("click", () => {
+      showResult(decrypt);
+    });
+  </script>
+</body>
+</html>
