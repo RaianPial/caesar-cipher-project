@@ -4,36 +4,132 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Caesar Cipher</title>
+
   <style>
+    :root {
+      color-scheme: dark;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      color: #e6f4f5;
+      background: #080f19;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      max-width: 540px;
-      margin: 40px auto;
-      padding: 0 16px;
-      font-family: system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(20px, 6vw, 72px) 16px;
+      background:
+        radial-gradient(ellipse at top, #153637, transparent 60%),
+        linear-gradient(#20324655 1px, transparent 1px),
+        linear-gradient(90deg, #20324655 1px, transparent 1px),
+        #080f19;
+      background-size: auto, 32px 32px, 32px 32px, auto;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(20px, 5vw, 40px);
+      background: #0e1927;
+      border: 1px solid #395268;
+      border-top: 3px solid #67f5bd;
+      border-radius: 14px;
+      box-shadow: 0 24px 72px #0008, 0 0 32px #67f5bd12;
+    }
+
+    h1 {
+      margin: 0 0 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #30465a;
+      color: #67f5bd;
+      font-size: clamp(1.65rem, 5vw, 2.6rem);
+      letter-spacing: -0.04em;
     }
 
     label {
       display: block;
-      margin: 16px 0 6px;
-      font-weight: 600;
+      margin: 18px 0 8px;
+      color: #bfd3e2;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    textarea, input, button {
-      box-sizing: border-box;
-      padding: 8px;
+    textarea,
+    input,
+    button {
+      padding: 12px;
+      border: 1px solid #3d5871;
+      border-radius: 8px;
       font: inherit;
     }
 
+    textarea,
+    input {
+      background: #080f19;
+      color: #e6f4f5;
+    }
+
     textarea {
+      display: block;
       width: 100%;
+      line-height: 1.5;
       resize: vertical;
     }
 
+    input {
+      width: 90px;
+    }
+
     .actions {
-      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px 0 24px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    #encrypt {
+      border-color: #67f5bd;
+      background: #67f5bd;
+      color: #071812;
+    }
+
+    #decrypt {
+      border-color: #72d8fa;
+      background: #112638;
+      color: #a8eaff;
+    }
+
+    #encrypt:hover {
+      background: #a1ffdb;
+    }
+
+    #decrypt:hover {
+      background: #1b394e;
+    }
+
+    #result {
+      border-color: #4389a3;
+      background: #0b1824;
+      color: #a8eaff;
+    }
+
+    :is(textarea, input, button):focus-visible {
+      outline: 2px solid #72d8fa;
+      outline-offset: 3px;
     }
   </style>
 </head>
+
 <body>
   <main>
     <h1>Caesar Cipher</h1>
